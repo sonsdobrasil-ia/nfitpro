@@ -30,6 +30,7 @@ import { Route as AuthenticatedAdminUsersRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminPlansRouteImport } from './routes/_authenticated/admin/plans'
 import { Route as AuthenticatedAdminMigrationRouteImport } from './routes/_authenticated/admin/migration'
 import { Route as AuthenticatedAdminEbooksRouteImport } from './routes/_authenticated/admin/ebooks'
+import { Route as AuthenticatedAdminCreativesRouteImport } from './routes/_authenticated/admin/creatives'
 import { Route as AuthenticatedAdminBillingRouteImport } from './routes/_authenticated/admin/billing'
 import { Route as ApiPublicWebhooksCaktoRouteImport } from './routes/api/public/webhooks/cakto'
 
@@ -139,6 +140,12 @@ const AuthenticatedAdminEbooksRoute =
     path: '/ebooks',
     getParentRoute: () => AuthenticatedAdminRouteRoute,
   } as any)
+const AuthenticatedAdminCreativesRoute =
+  AuthenticatedAdminCreativesRouteImport.update({
+    id: '/creatives',
+    path: '/creatives',
+    getParentRoute: () => AuthenticatedAdminRouteRoute,
+  } as any)
 const AuthenticatedAdminBillingRoute =
   AuthenticatedAdminBillingRouteImport.update({
     id: '/billing',
@@ -165,6 +172,7 @@ export interface FileRoutesByFullPath {
   '/workouts': typeof AuthenticatedWorkoutsRoute
   '/ebooks/$id': typeof EbooksIdRoute
   '/admin/billing': typeof AuthenticatedAdminBillingRoute
+  '/admin/creatives': typeof AuthenticatedAdminCreativesRoute
   '/admin/ebooks': typeof AuthenticatedAdminEbooksRoute
   '/admin/migration': typeof AuthenticatedAdminMigrationRoute
   '/admin/plans': typeof AuthenticatedAdminPlansRoute
@@ -188,6 +196,7 @@ export interface FileRoutesByTo {
   '/workouts': typeof AuthenticatedWorkoutsRoute
   '/ebooks/$id': typeof EbooksIdRoute
   '/admin/billing': typeof AuthenticatedAdminBillingRoute
+  '/admin/creatives': typeof AuthenticatedAdminCreativesRoute
   '/admin/ebooks': typeof AuthenticatedAdminEbooksRoute
   '/admin/migration': typeof AuthenticatedAdminMigrationRoute
   '/admin/plans': typeof AuthenticatedAdminPlansRoute
@@ -214,6 +223,7 @@ export interface FileRoutesById {
   '/_authenticated/workouts': typeof AuthenticatedWorkoutsRoute
   '/ebooks/$id': typeof EbooksIdRoute
   '/_authenticated/admin/billing': typeof AuthenticatedAdminBillingRoute
+  '/_authenticated/admin/creatives': typeof AuthenticatedAdminCreativesRoute
   '/_authenticated/admin/ebooks': typeof AuthenticatedAdminEbooksRoute
   '/_authenticated/admin/migration': typeof AuthenticatedAdminMigrationRoute
   '/_authenticated/admin/plans': typeof AuthenticatedAdminPlansRoute
@@ -240,6 +250,7 @@ export interface FileRouteTypes {
     | '/workouts'
     | '/ebooks/$id'
     | '/admin/billing'
+    | '/admin/creatives'
     | '/admin/ebooks'
     | '/admin/migration'
     | '/admin/plans'
@@ -263,6 +274,7 @@ export interface FileRouteTypes {
     | '/workouts'
     | '/ebooks/$id'
     | '/admin/billing'
+    | '/admin/creatives'
     | '/admin/ebooks'
     | '/admin/migration'
     | '/admin/plans'
@@ -288,6 +300,7 @@ export interface FileRouteTypes {
     | '/_authenticated/workouts'
     | '/ebooks/$id'
     | '/_authenticated/admin/billing'
+    | '/_authenticated/admin/creatives'
     | '/_authenticated/admin/ebooks'
     | '/_authenticated/admin/migration'
     | '/_authenticated/admin/plans'
@@ -458,6 +471,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminEbooksRouteImport
       parentRoute: typeof AuthenticatedAdminRouteRoute
     }
+    '/_authenticated/admin/creatives': {
+      id: '/_authenticated/admin/creatives'
+      path: '/creatives'
+      fullPath: '/admin/creatives'
+      preLoaderRoute: typeof AuthenticatedAdminCreativesRouteImport
+      parentRoute: typeof AuthenticatedAdminRouteRoute
+    }
     '/_authenticated/admin/billing': {
       id: '/_authenticated/admin/billing'
       path: '/billing'
@@ -477,6 +497,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteRouteChildren {
   AuthenticatedAdminBillingRoute: typeof AuthenticatedAdminBillingRoute
+  AuthenticatedAdminCreativesRoute: typeof AuthenticatedAdminCreativesRoute
   AuthenticatedAdminEbooksRoute: typeof AuthenticatedAdminEbooksRoute
   AuthenticatedAdminMigrationRoute: typeof AuthenticatedAdminMigrationRoute
   AuthenticatedAdminPlansRoute: typeof AuthenticatedAdminPlansRoute
@@ -487,6 +508,7 @@ interface AuthenticatedAdminRouteRouteChildren {
 const AuthenticatedAdminRouteRouteChildren: AuthenticatedAdminRouteRouteChildren =
   {
     AuthenticatedAdminBillingRoute: AuthenticatedAdminBillingRoute,
+    AuthenticatedAdminCreativesRoute: AuthenticatedAdminCreativesRoute,
     AuthenticatedAdminEbooksRoute: AuthenticatedAdminEbooksRoute,
     AuthenticatedAdminMigrationRoute: AuthenticatedAdminMigrationRoute,
     AuthenticatedAdminPlansRoute: AuthenticatedAdminPlansRoute,
